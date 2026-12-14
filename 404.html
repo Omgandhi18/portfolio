@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 · This screen doesn't exist · Om Gandhi</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  :root { --paper:#F5F2EC; --ink:#1B1A17; --muted:#6B675F; --sage:#2F6B5B; --sun:#D68C2E; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#121311; --ink:#ECE9E2; --muted:#9A968D; --sage:#7FC4AE; --sun:#F0B357; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--paper); color:var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, sans-serif; padding: 24px; }
+  main { max-width: 34rem; }
+  .code { font: 13px ui-monospace, monospace; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
+  h1 { font: italic 400 clamp(3rem, 9vw, 5.5rem)/0.95 Georgia, serif; margin: 18px 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--sage); }
+  p { color: var(--muted); font-size: 1.1rem; }
+  pre { background: rgba(127,127,127,.08); border: 1px solid rgba(127,127,127,.2); border-radius: 14px; padding: 14px 16px;
+        font: 13px/1.7 ui-monospace, monospace; color: var(--muted); overflow-x: auto; }
+  pre b { color: var(--sun); font-weight: 500; }
+  a { display:inline-block; margin-top: 18px; background: var(--ink); color: var(--paper); text-decoration:none;
+      padding: 12px 20px; border-radius: 999px; font-weight: 500; transition: background .3s; }
+  a:hover { background: var(--sage); }
+</style>
+</head>
+<body>
+<main>
+  <p class="code">Error 404</p>
+  <h1>This screen <span>doesn't exist.</span></h1>
+  <p>Don't worry, it didn't crash. It was never built. I keep my crash rate low by only shipping pages that exist.</p>
+<pre>Fatal error: Unexpectedly found <b>nil</b> while unwrapping
+  an Optional value: <b>page</b>
+// Kidding. I always use guard let.</pre>
+  <a href="/">Take me home</a>
+</main>
+</body>
+</html>

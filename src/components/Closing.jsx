@@ -85,6 +85,8 @@ export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
+  const keyNav = useRef(false);
 
   const actions = useMemo(
     () => [
@@ -121,12 +123,21 @@ export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
 
   useEffect(() => setSel(0), [q]);
 
+  // Keep the highlighted item in view when moving with the arrow keys
+  useEffect(() => {
+    if (!keyNav.current) return;
+    keyNav.current = false;
+    listRef.current?.querySelector(`[data-index="${sel}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [sel]);
+
   function onKey(e) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
+      keyNav.current = true;
       setSel((s) => Math.min(s + 1, results.length - 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
+      keyNav.current = true;
       setSel((s) => Math.max(s - 1, 0));
     } else if (e.key === "Enter" && results[sel]) {
       results[sel].run();
@@ -166,10 +177,10 @@ export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
               className="w-full border-b border-line bg-transparent px-5 py-4 text-base outline-none placeholder:text-muted"
               aria-label="Search actions"
             />
-            <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
+            <ul ref={listRef} className="max-h-80 scroll-py-2 overflow-y-auto p-2" role="listbox">
               {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Nothing here. Not even a bug.</li>}
               {results.map((a, i) => (
-                <li key={a.label} role="option" aria-selected={i === sel}>
+                <li key={a.label} data-index={i} role="option" aria-selected={i === sel}>
                   <button
                     onMouseEnter={() => setSel(i)}
                     onClick={() => {

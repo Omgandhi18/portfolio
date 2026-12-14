@@ -28,7 +28,14 @@ function Site() {
   const [palette, setPalette] = useState(false);
   const [burst, setBurst] = useState(0);
 
-  const celebrate = useCallback(() => setBurst(Date.now()), []);
+  const celebrate = useCallback(
+    (message = "Confetti for making it this far. Thanks for visiting.") => {
+      setBurst(Date.now());
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (message) toast(calm ? "Your device asks for less motion, so the confetti stayed home. Consider yourself celebrated." : message);
+    },
+    [toast]
+  );
 
   useEffect(() => {
     greetInspectors();
@@ -41,8 +48,7 @@ function Site() {
       }
       seq = [...seq, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-KONAMI.length);
       if (seq.join() === KONAMI.join()) {
-        celebrate();
-        toast("Cheat code accepted. +30 lives, +1 job offer?");
+        celebrate("Cheat code accepted. +30 lives, +1 job offer?");
         seq = [];
       }
     }

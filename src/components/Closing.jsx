@@ -100,7 +100,7 @@ export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
       { label: "Open GitHub", hint: "Link", run: () => window.open(profile.links.github, "_blank", "noopener") },
       { label: "Open LinkedIn", hint: "Link", run: () => window.open(profile.links.linkedin, "_blank", "noopener") },
       { label: "Toggle dark mode", hint: "Theme", run: onToggleTheme },
-      { label: "Celebrate", hint: "Why not", run: onConfetti },
+      { label: "Celebrate", hint: "Confetti", run: () => onConfetti() },
       { label: "Hire Om", hint: "Recommended", run: () => (window.location.href = `mailto:${profile.email}?subject=Let's%20work%20together`) },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -221,28 +221,31 @@ export function Confetti({ burst }) {
   useEffect(() => {
     if (!burst) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const items = Array.from({ length: 70 }, (_, i) => ({
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const items = Array.from({ length: 90 }, (_, i) => ({
       id: burst + "-" + i,
       x: Math.random() * 100,
-      dx: (Math.random() - 0.5) * 40,
+      dx: ((Math.random() - 0.5) * 40 * vw) / 100,
+      fall: vh + 40,
       r: Math.random() * 720 - 360,
       d: 1.6 + Math.random() * 1.4,
       c: COLORS[i % COLORS.length],
       w: 6 + Math.random() * 6,
     }));
     setPieces(items);
-    const t = setTimeout(() => setPieces([]), 3400);
+    const t = setTimeout(() => setPieces([]), 3600);
     return () => clearTimeout(t);
   }, [burst]);
   return (
-    <div className="pointer-events-none fixed inset-0 z-[75] overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-[90] overflow-hidden" aria-hidden="true">
       {pieces.map((p) => (
         <motion.span
           key={p.id}
           className="absolute top-0 block rounded-sm"
           style={{ left: p.x + "%", width: p.w, height: p.w * 0.5, background: p.c }}
           initial={{ y: -20, x: 0, rotate: 0, opacity: 1 }}
-          animate={{ y: "105vh", x: p.dx + "vw", rotate: p.r, opacity: [1, 1, 0.8] }}
+          animate={{ y: p.fall, x: p.dx, rotate: p.r, opacity: [1, 1, 0.8] }}
           transition={{ duration: p.d, ease: [0.2, 0.6, 0.4, 1] }}
         />
       ))}

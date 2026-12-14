@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { hero, marquee, phoneFeed, profile } from "../data/content";
 import { ease } from "../lib/ui";
 
@@ -18,7 +19,7 @@ function useClock() {
 
 function doing(hour) {
   if (hour < 7) return "probably asleep";
-  if (hour < 10) return "on my first chai";
+  if (hour < 10) return "on my first coffee";
   if (hour < 13) return "probably shipping";
   if (hour < 14) return "at lunch, thinking about code";
   if (hour < 19) return "probably reviewing PRs";
@@ -173,13 +174,14 @@ export default function Hero() {
           >
             <a href="#work" className="btn-primary group">
               See my work
-              <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+              <ArrowDown size={16} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
             </a>
             <a href={profile.resume} download className="btn-ghost">
               Download résumé
             </a>
-            <a href={`mailto:${profile.email}`} className="btn px-3 text-muted hover:text-ink">
-              Say hi →
+            <a href={`mailto:${profile.email}`} className="btn group px-3 text-muted hover:text-ink">
+              Say hi
+              <ArrowRight size={16} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </motion.div>
 

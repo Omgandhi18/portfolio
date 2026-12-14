@@ -40,7 +40,7 @@ export const about = {
   facts: [
     ["Based in", "Ahmedabad, India"],
     ["Open to", "Remote or relocation"],
-    ["Fuelled by", "Chai, not coffee"],
+    ["Fuelled by", "Coffee breaks"],
     ["Currently", "Learning French, slowly"],
   ],
 };
@@ -147,11 +147,11 @@ export const apps = [
     name: "Nova Key",
     platform: "macOS",
     line: "A command palette for your Mac, powered by Apple Foundation Models. Everything runs on-device, so it's fast and private.",
-    detail: "⌘⇧K and it answers. No server, no inference bill.",
+    detail: "One shortcut and it answers. No server, no inference bill.",
     href: "https://apps.apple.com/us/app/nova-key/id6754893146?mt=12",
     cta: "Mac App Store",
     color: "#2F5D8A",
-    emoji: "⌘",
+    icon: "command",
   },
   {
     name: "Oink!",
@@ -161,7 +161,7 @@ export const apps = [
     href: "https://apps.apple.com/us/app/oink/id6705128036",
     cta: "App Store",
     color: "#D9677B",
-    emoji: "🐷",
+    icon: "piggy",
   },
   {
     name: "Silo",
@@ -171,7 +171,7 @@ export const apps = [
     href: "https://apps.apple.com/us/app/silo-your-wishlist-stash/id6784780927",
     cta: "App Store",
     color: "#B08A3E",
-    emoji: "🌾",
+    icon: "wheat",
   },
   {
     name: "Translo",
@@ -181,7 +181,7 @@ export const apps = [
     href: "https://github.com/Omgandhi18/LanguageTranslator",
     cta: "GitHub",
     color: "#3E8A72",
-    emoji: "文",
+    icon: "languages",
   },
 ];
 
@@ -258,7 +258,7 @@ export const phoneFeed = [
   { app: "TestFlight", title: "Build 214 is ready to test", body: "Released to 5 internal testers.", tone: "sage" },
   { app: "Sentry", title: "0 new issues today", body: "Suspicious. Checking again.", tone: "sun" },
   { app: "GitHub", title: "PR #418 approved", body: "\"Clean. Almost too clean.\"", tone: "ink" },
-  { app: "Calendar", title: "Chai break", body: "Recurring · every 2 hours · non-negotiable", tone: "sun" },
+  { app: "Calendar", title: "Coffee break", body: "Recurring · every 2 hours · non-negotiable", tone: "sun" },
   { app: "App Store", title: "Your app is now live", body: "Version 2.4 · reviewed in under a day", tone: "sage" },
   { app: "Slack", title: "\"Can we just add one small feature?\"", body: "Sprint ends tomorrow.", tone: "ink" },
 ];

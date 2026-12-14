@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowUp, ArrowUpRight, CornerDownLeft } from "lucide-react";
 import { profile } from "../data/content";
 import { Reveal, ease, useCopy, useToast } from "../lib/ui";
 
@@ -22,7 +23,7 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#F5F2EC]/75">
-            I'm open to senior mobile and frontend roles, remote or with relocation. I read every message and reply as soon as I can, ideally before the chai gets cold.
+            I'm open to senior mobile and frontend roles, remote or with relocation. I read every message and reply as soon as I can, ideally before my coffee gets cold.
           </p>
         </Reveal>
         <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-3">
@@ -39,10 +40,10 @@ export function Contact() {
             Copy email
           </button>
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="btn border border-[#F5F2EC]/25 hover:border-[#F5F2EC]/60">
-            LinkedIn ↗
+            LinkedIn <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
           <a href={profile.links.github} target="_blank" rel="noreferrer" className="btn border border-[#F5F2EC]/25 hover:border-[#F5F2EC]/60">
-            GitHub ↗
+            GitHub <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>
         </Reveal>
       </div>
@@ -60,7 +61,7 @@ export function Footer() {
     const n = clicks.current;
     if (n === 3) toast("You've found the footer. Not much down here.");
     if (n === 6) toast("Still clicking? You'd make a great QA engineer.");
-    if (n === 10) toast("Okay, fine: ↑ ↑ ↓ ↓ ← → ← → B A");
+    if (n === 10) toast("Okay, fine: up, up, down, down, left, right, left, right, B, A.");
   }
   return (
     <footer className="wrap flex flex-col gap-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
@@ -71,13 +72,13 @@ export function Footer() {
         © {new Date().getFullYear()} Om Gandhi · Ahmedabad
       </p>
       <p className="max-w-md sm:text-right">
-        Built with React, Tailwind, Framer Motion and an unreasonable amount of chai. No cookies, no trackers, no dark patterns. Just the dark mode.
+        Built with React, Tailwind, Framer Motion and an unreasonable number of coffee breaks. No cookies, no trackers, no dark patterns. Just the dark mode.
       </p>
     </footer>
   );
 }
 
-/* ---------- Quick menu (⌘K) ---------- */
+/* ---------- Quick menu (Cmd/Ctrl-K) ---------- */
 
 export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
   const copy = useCopy();
@@ -186,7 +187,13 @@ export function CommandPalette({ open, onClose, onToggleTheme, onConfetti }) {
                 </li>
               ))}
             </ul>
-            <p className="border-t border-line px-5 py-2.5 font-mono text-[0.68rem] text-muted">↑↓ to move · ↵ to open · esc to close</p>
+            <p className="flex items-center gap-1.5 border-t border-line px-5 py-2.5 font-mono text-[0.68rem] text-muted">
+              <ArrowUp size={12} strokeWidth={1.75} aria-hidden="true" />
+              <ArrowDown size={12} strokeWidth={1.75} aria-hidden="true" />
+              <span>to move ·</span>
+              <CornerDownLeft size={12} strokeWidth={1.75} aria-hidden="true" />
+              <span>to open · esc to close</span>
+            </p>
           </motion.div>
         </motion.div>
       )}

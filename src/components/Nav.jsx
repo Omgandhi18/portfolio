@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Command } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "../data/content";
 import { ease } from "../lib/ui";
@@ -78,7 +79,9 @@ export default function Nav({ theme, onToggleTheme, onOpenPalette }) {
               aria-label="Open quick menu"
             >
               <span>Quick menu</span>
-              <kbd className="font-mono text-[0.68rem]">⌘K</kbd>
+              <kbd className="inline-flex items-center gap-0.5 font-mono text-[0.68rem]">
+                <Command size={11} strokeWidth={1.75} aria-hidden="true" />K
+              </kbd>
             </button>
             <button
               onClick={onToggleTheme}

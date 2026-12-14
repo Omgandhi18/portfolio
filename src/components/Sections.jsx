@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { ArrowUpRight, Coffee, Command, Languages, PiggyBank, Wheat } from "lucide-react";
+
+const APP_ICONS = { command: Command, piggy: PiggyBank, wheat: Wheat, languages: Languages };
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import {
   about,
@@ -254,11 +257,14 @@ export function Apps() {
               className="card group flex h-full flex-col p-6 transition-[transform,box-shadow] duration-500 ease-calm hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]"
             >
               <span
-                className="grid h-16 w-16 place-items-center rounded-[1.15rem] text-3xl text-white shadow-md transition-transform duration-500 ease-calm group-hover:rotate-[-8deg] group-hover:scale-110"
+                className="grid h-16 w-16 place-items-center rounded-[1.15rem] text-white shadow-md transition-transform duration-500 ease-calm group-hover:rotate-[-8deg] group-hover:scale-110"
                 style={{ background: `linear-gradient(145deg, ${a.color}, ${a.color}cc)` }}
                 aria-hidden="true"
               >
-                {a.emoji}
+                {(() => {
+                  const Icon = APP_ICONS[a.icon] || Command;
+                  return <Icon size={28} strokeWidth={1.75} />;
+                })()}
               </span>
               <div className="mt-6 flex items-baseline justify-between gap-2">
                 <h3 className="font-serif text-3xl">{a.name}</h3>
@@ -268,7 +274,7 @@ export function Apps() {
               <p className="mt-4 text-sm italic text-ink/80">{a.detail}</p>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-sage">
                 {a.cta}
-                <span className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+                <ArrowUpRight size={16} strokeWidth={1.75} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </a>
           </Reveal>
@@ -282,17 +288,17 @@ export function Apps() {
 
 export function About() {
   const toast = useToast();
-  const [chai, setChai] = useState(0);
+  const [breaks, setBreaks] = useState(0);
   const lines = [
-    "One cutting chai, coming up ☕",
+    "One coffee break, well earned.",
     "Two. Now we're talking.",
-    "Three chais. Productivity +40%.",
+    "Three coffee breaks. Productivity +40%.",
     "Four. Hands slightly shaky, code still clean.",
-    "Okay, that's enough chai. Go hire someone.",
+    "Okay, that's enough coffee. Go hire someone.",
   ];
-  function pour() {
-    toast(lines[Math.min(chai, lines.length - 1)]);
-    setChai((c) => c + 1);
+  function takeBreak() {
+    toast(lines[Math.min(breaks, lines.length - 1)]);
+    setBreaks((c) => c + 1);
   }
   return (
     <section id="about" className="border-y border-line bg-card/60">
@@ -331,14 +337,15 @@ export function About() {
               ))}
             </dl>
             <button
-              onClick={pour}
+              onClick={takeBreak}
               className="group flex w-full items-center justify-between border-t border-line px-6 py-4 text-left text-sm transition-colors hover:bg-sun/10"
             >
-              <span>
-                Chai poured for me today: <span className="font-mono tabular-nums">{chai}</span>
+              <span className="inline-flex items-center gap-2.5">
+                <Coffee size={16} strokeWidth={1.75} className="text-sun" aria-hidden="true" />
+                Coffee breaks taken today: <span className="font-mono tabular-nums">{breaks}</span>
               </span>
               <span className="rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors group-hover:border-sun group-hover:text-ink">
-                Pour one
+                Take one
               </span>
             </button>
           </div>

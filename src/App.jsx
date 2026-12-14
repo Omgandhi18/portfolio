@@ -13,7 +13,7 @@ function greetInspectors() {
   if (greeted) return;
   greeted = true;
   console.log(
-    "%cHey, fellow inspector 👋",
+    "%cHey, fellow inspector.",
     "font: 600 16px Georgia, serif; color: #2F6B5B;"
   );
   console.log(

@@ -2,339 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Day on Olympus: cool marble, slate mountains, terracotta from the kilns. */
 :root {
-  --c-bg: 242 243 241;
-  --c-surface: 230 233 231;
-  --c-ink: 18 24 33;
-  --c-muted: 84 94 106;
-  --c-accent: 178 72 40;
-  --c-ground: 38 50 66;
-  --c-on-ground: 238 240 238;
-
-  --sky-top: #8fb0c9;
-  --sky-mid: #c7d7e2;
-  --sky-low: #f1e5d4;
-  --sun-glow: rgba(255, 238, 205, 0.85);
-  --ridge-1: #b9c7d3;
-  --ridge-2: #95a9bb;
-  --ridge-3: #60768c;
-  --ridge-4: #263242;
-  --haze: rgba(241, 229, 212, 0.55);
-  --rim: rgba(255, 248, 235, 0.9);
-  --snow: #fbfcfc;
-  --snow-shade: #d6dfe7;
-  --marble: #f8f6f1;
-  --marble-shade: #b9c4ce;
-  --cloud: 255 255 255;
-  --cloud-alpha: 0.92;
-  --chart-line: rgb(178 72 40 / 0.55);
-  --chart-star: rgb(18 24 33 / 0.8);
-  --sea-line: rgb(18 24 33 / 0.08);
+  --c-paper: 245 242 236;
+  --c-card: 251 250 247;
+  --c-ink: 27 26 23;
+  --c-muted: 107 103 95;
+  --c-sage: 47 107 91;
+  --c-sun: 214 140 46;
+  color-scheme: light;
 }
 
-/* Night over Othrys: ink sky, moonlit snow, embers on the summit. */
 .dark {
-  --c-bg: 12 17 27;
-  --c-surface: 20 27 40;
-  --c-ink: 233 236 239;
-  --c-muted: 150 161 174;
-  --c-accent: 230 120 80;
-  --c-ground: 8 12 20;
-  --c-on-ground: 233 236 239;
-
-  --sky-top: #03060d;
-  --sky-mid: #0a1121;
-  --sky-low: #1b2238;
-  --sun-glow: rgba(200, 215, 240, 0.35);
-  --ridge-1: #1c253b;
-  --ridge-2: #151d30;
-  --ridge-3: #0f1625;
-  --ridge-4: #080c14;
-  --haze: rgba(27, 34, 56, 0.6);
-  --rim: rgba(176, 196, 232, 0.4);
-  --snow: #8e9bb1;
-  --snow-shade: #4f5c73;
-  --marble: #9aa5b8;
-  --marble-shade: #46526a;
-  --cloud: 18 25 40;
-  --cloud-alpha: 0.85;
-  --chart-line: rgb(230 120 80 / 0.6);
-  --chart-star: rgb(233 236 239 / 0.95);
-  --sea-line: rgb(233 236 239 / 0.07);
+  --c-paper: 18 19 17;
+  --c-card: 26 28 25;
+  --c-ink: 236 233 226;
+  --c-muted: 154 150 141;
+  --c-sage: 127 196 174;
+  --c-sun: 240 179 87;
+  color-scheme: dark;
 }
 
-html {
-  scroll-padding-top: 5rem;
-  -webkit-text-size-adjust: 100%;
-}
-
-/* Lenis owns smooth scrolling; native smooth only when it is absent. */
-html:not(.lenis) {
-  scroll-behavior: smooth;
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-body {
-  @apply bg-bg font-sans text-ink antialiased;
-  font-feature-settings: "ss01" 1;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-p {
-  text-wrap: pretty;
-}
-
-/* Grain: fixed, never on a scrolling layer. Felt, not seen. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.22 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-.dark body::after {
-  opacity: 0.1;
-  mix-blend-mode: screen;
-}
-
-::selection {
-  background: rgb(var(--c-accent));
-  color: rgb(var(--c-bg));
-}
-
-:focus-visible {
-  outline: 2px solid rgb(var(--c-accent));
-  outline-offset: 3px;
-}
-
-/* Theme travel: the new realm opens as a circle from the dial. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  z-index: 2;
-}
-
-.skip-link {
-  position: fixed;
-  top: -100px;
-  left: 1rem;
-  z-index: 100;
-  background: rgb(var(--c-ink));
-  color: rgb(var(--c-bg));
-  padding: 0.6rem 1rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-}
-.skip-link:focus-visible {
-  top: 1rem;
-}
-
-/* ---------- Sky motion ---------- */
-
-@keyframes cloud-drift {
-  from {
-    transform: translate3d(0, 0, 0);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
-}
-.cloud-drift {
-  animation: cloud-drift var(--drift, 140s) linear infinite;
-}
-
-@keyframes wing-beat {
-  0%,
-  100% {
-    transform: scaleY(1);
+  ::selection {
+    background: rgb(var(--c-sun) / 0.35);
   }
-  50% {
-    transform: scaleY(-0.2);
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-sage));
+    outline-offset: 3px;
+    border-radius: 6px;
   }
-}
-.wing-beat {
-  transform-box: fill-box;
-  transform-origin: 50% 70%;
-  animation: wing-beat var(--beat, 0.9s) ease-in-out infinite;
-}
-
-@keyframes bird-cross {
-  from {
-    transform: translate3d(-12vw, 0, 0);
-  }
-  to {
-    transform: translate3d(112vw, -6vh, 0);
-  }
-}
-.bird-cross {
-  animation: bird-cross var(--cross, 46s) linear infinite;
-}
-
-@keyframes glow-breathe {
-  0%,
-  100% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-.glow-breathe {
-  animation: glow-breathe 7s ease-in-out infinite;
-}
-
-@keyframes ember-flicker {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  30% {
-    opacity: 0.55;
-  }
-  55% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.7;
-  }
-}
-.ember-flicker {
-  animation: ember-flicker 2.6s ease-in-out infinite;
-}
-
-@keyframes flame {
-  0%,
-  100% {
-    transform: scale(1, 1) rotate(0deg);
-  }
-  25% {
-    transform: scale(0.96, 1.07) rotate(-1.5deg);
-  }
-  55% {
-    transform: scale(1.04, 0.95) rotate(1.2deg);
-  }
-  80% {
-    transform: scale(0.98, 1.04) rotate(-0.6deg);
-  }
-}
-.flame {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: flame 2.2s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.6deg);
-  }
-  50% {
-    transform: translateY(-3px) rotate(1.6deg);
-  }
-}
-.bob {
-  transform-box: fill-box;
-  transform-origin: 50% 80%;
-  animation: bob 4.8s ease-in-out infinite;
-}
-
-@keyframes meander-slide {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-24px, 0, 0);
-  }
-}
-.meander-slide {
-  animation: meander-slide 3.2s linear infinite;
-}
-
-@keyframes kite-sway {
-  0%,
-  100% {
-    transform: rotate(-6deg) translateY(0);
-  }
-  50% {
-    transform: rotate(5deg) translateY(-3px);
-  }
-}
-.kite-sway {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: kite-sway 5s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cloud-drift,
-  .wing-beat,
-  .bird-cross,
-  .glow-breathe,
-  .ember-flicker,
-  .flame,
-  .bob,
-  .meander-slide,
-  .kite-sway {
-    animation: none !important;
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 }
 
 @layer components {
-  /* The one label style. Rationed: hero and the works intro only. */
-  .label {
-    @apply font-sans text-[0.7rem] font-semibold uppercase tracking-label;
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
   }
-
-  /* Underline that draws in from the left, like a stylus stroke. */
-  .link-line {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 1px;
-    padding-bottom: 2px;
-    transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted;
   }
-  .link-line:hover,
-  .link-line:focus-visible {
-    background-size: 100% 1px;
+  .h2 {
+    @apply font-serif text-[2.6rem] leading-[1.02] tracking-tight sm:text-6xl;
   }
-
-  /* Giant outlined Greek, carved faintly into the wall behind a section. */
-  .ghost-word {
-    @apply pointer-events-none select-none font-sans font-extralight uppercase leading-none;
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--c-ink) / 0.09);
-    letter-spacing: 0.08em;
+  .card {
+    @apply rounded-3xl border border-line bg-card;
   }
-
-  /* Square buttons. The page is all-sharp: UI corners are 0. */
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[0.8rem] text-muted;
+  }
   .btn {
-    @apply relative inline-flex select-none items-center gap-3 whitespace-nowrap px-6 py-3.5 text-sm font-semibold tracking-wide transition-[transform,background-color,color,border-color] duration-300 ease-myth active:translate-y-px active:scale-[0.98];
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-[transform,background-color,color,box-shadow] duration-300 ease-calm active:scale-[0.97];
   }
-  .btn-solid {
-    @apply bg-accent text-bg hover:bg-ink;
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-sage;
   }
   .btn-ghost {
-    @apply border border-current;
+    @apply btn border border-line hover:border-ink/40 hover:bg-card;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Paper grain: a quiet texture that keeps flat colour from feeling sterile. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain::before {
+  opacity: 0.06;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

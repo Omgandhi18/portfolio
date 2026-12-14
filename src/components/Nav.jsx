@@ -1,112 +1,135 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Command } from "@phosphor-icons/react";
-import { scrollToId } from "../lib/lenis";
-import { EASE } from "../lib/motion";
-import { HERO_DELAY } from "../lib/intro";
-import ThemeDial from "./ThemeDial";
-import OmegaMark from "./ui/OmegaMark";
+import { AnimatePresence, motion } from "framer-motion";
+import { profile } from "../data/content";
+import { ease } from "../lib/ui";
 
-const LINKS = [
-  { id: "ethos", label: "About" },
-  { id: "erga", label: "Work" },
-  { id: "poreia", label: "Journey" },
-  { id: "epaphe", label: "Contact" },
+const links = [
+  ["Work", "#work"],
+  ["Experience", "#experience"],
+  ["Apps", "#apps"],
+  ["About", "#about"],
+  ["Contact", "#contact"],
 ];
 
-function useActiveSection() {
-  const [active, setActive] = useState(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    ["top", ...LINKS.map((l) => l.id)].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-  return active === "top" ? null : active;
+function SunMoon({ dark }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <AnimatePresence mode="wait" initial={false}>
+        {dark ? (
+          <motion.path
+            key="moon"
+            d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"
+            initial={{ opacity: 0, rotate: -40 }}
+            animate={{ opacity: 1, rotate: 0 }}
+            exit={{ opacity: 0, rotate: 40 }}
+            transition={{ duration: 0.3 }}
+            strokeLinejoin="round"
+          />
+        ) : (
+          <motion.g key="sun" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.3 }}>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" strokeLinecap="round" />
+          </motion.g>
+        )}
+      </AnimatePresence>
+    </svg>
+  );
 }
 
-export default function Nav() {
-  const active = useActiveSection();
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [solid, setSolid] = useState(false);
+export default function Nav({ theme, onToggleTheme, onOpenPalette }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    const goingDown = y > prev;
-    if (y < 120) setHidden(false);
-    else if (goingDown && y - prev > 4) setHidden(true);
-    else if (!goingDown && prev - y > 4) setHidden(false);
-    setSolid(y > innerHeight * 0.85);
-  });
-
-  const go = (id) => (e) => {
-    e.preventDefault();
-    scrollToId(id);
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: hidden ? -80 : 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: EASE, delay: hidden ? 0 : 0 }}
-      className={`fixed inset-x-0 top-0 z-nav transition-[background-color,border-color,backdrop-filter] duration-500 ${
-        solid ? "border-b border-line bg-bg/80 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-      style={{ transitionDelay: "0s" }}
-    >
-      <motion.nav
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: HERO_DELAY + 1.2 }}
-        aria-label="Primary"
-        className="mx-auto flex h-16 max-w-site items-center justify-between px-5 sm:px-10"
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={
+          "transition-[background-color,border-color,backdrop-filter] duration-500 ease-calm " +
+          (scrolled || open ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent")
+        }
       >
-        <a href="#top" onClick={go("top")} aria-label="Om Gandhi, back to top" className="text-3xl text-accent">
-          <OmegaMark />
-        </a>
-        <div className="flex items-center gap-2 sm:gap-6">
-          <ul className="flex items-center gap-3 sm:gap-7">
-            {LINKS.map(({ id, label }) => (
-              <li key={id} className="relative">
-                <a
-                  href={`#${id}`}
-                  onClick={go(id)}
-                  aria-current={active === id ? "true" : undefined}
-                  className={`py-2 text-[0.8rem] font-semibold transition-colors sm:text-sm ${
-                    active === id ? "text-ink" : "text-ink/60 hover:text-ink"
-                  }`}
-                >
+        <nav className="wrap flex h-16 items-center justify-between" aria-label="Main">
+          <a href="#top" className="group flex items-baseline gap-0.5 font-serif text-2xl italic" aria-label="Om Gandhi, back to top">
+            om
+            <span className="inline-block h-2 w-2 rounded-full bg-sun transition-transform duration-500 ease-calm group-hover:-translate-y-2 group-hover:scale-125" />
+          </a>
+
+          <ul className="hidden items-center gap-1 md:flex">
+            {links.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:bg-ink/5 hover:text-ink">
                   {label}
                 </a>
-                {active === id && (
-                  <motion.span
-                    layoutId="nav-mark"
-                    className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-accent"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("palette:open"))}
-            aria-label="Open command palette"
-            className="hidden h-9 items-center gap-1 border border-line px-2.5 text-xs font-semibold text-ink/70 transition-colors hover:border-ink hover:text-ink sm:inline-flex"
-          >
-            <Command size={13} weight="bold" />K
-          </button>
-          <ThemeDial />
-        </div>
-      </motion.nav>
-    </motion.header>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={onOpenPalette}
+              className="hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:text-ink sm:flex"
+              aria-label="Open quick menu"
+            >
+              <span>Quick menu</span>
+              <kbd className="font-mono text-[0.68rem]">⌘K</kbd>
+            </button>
+            <button
+              onClick={onToggleTheme}
+              className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Lights on" : "Lights off (your eyes will thank you)"}
+            >
+              <SunMoon dark={theme === "dark"} />
+            </button>
+            <a href={profile.resume} className="btn-primary hidden !py-2 sm:inline-flex" download>
+              Résumé
+            </a>
+            <button
+              className="grid h-9 w-9 place-items-center rounded-full md:hidden"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-label="Menu"
+            >
+              <span className="relative block h-3 w-5">
+                <span className={"absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-300 " + (open ? "top-1.5 rotate-45" : "top-0")} />
+                <span className={"absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-300 " + (open ? "top-1.5 -rotate-45" : "top-3")} />
+              </span>
+            </button>
+          </div>
+        </nav>
+
+        <AnimatePresence>
+          {open && (
+            <motion.ul
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease }}
+              className="wrap overflow-hidden md:hidden"
+            >
+              {links.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} onClick={() => setOpen(false)} className="block border-t border-line py-4 font-serif text-3xl">
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li className="border-t border-line py-5">
+                <a href={profile.resume} download className="btn-primary">
+                  Download résumé
+                </a>
+              </li>
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 }

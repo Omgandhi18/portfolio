@@ -1,43 +1,34 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./index.html", "./src/**/*.{js,jsx,css}"],
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        bg: "rgb(var(--c-bg) / <alpha-value>)",
-        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        card: "rgb(var(--c-card) / <alpha-value>)",
         ink: "rgb(var(--c-ink) / <alpha-value>)",
         muted: "rgb(var(--c-muted) / <alpha-value>)",
-        accent: "rgb(var(--c-accent) / <alpha-value>)",
-        ground: "rgb(var(--c-ground) / <alpha-value>)",
-        "on-ground": "rgb(var(--c-on-ground) / <alpha-value>)",
-      },
-      borderColor: {
-        line: "rgb(var(--c-ink) / 0.12)",
+        sage: "rgb(var(--c-sage) / <alpha-value>)",
+        sun: "rgb(var(--c-sun) / <alpha-value>)",
+        line: "rgb(var(--c-ink) / 0.1)",
       },
       fontFamily: {
-        display: ["'Cormorant Variable'", "Georgia", "serif"],
-        sans: ["'Manrope Variable'", "system-ui", "sans-serif"],
+        serif: ["'Instrument Serif'", "Georgia", "serif"],
+        sans: ["'Inter Variable'", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
-      letterSpacing: {
-        inscription: "0.28em",
-        label: "0.18em",
+      maxWidth: { site: "72rem" },
+      transitionTimingFunction: { calm: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      keyframes: {
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+        floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-6px)" } },
+        blink: { "0%,100%": { opacity: 1 }, "50%": { opacity: 0.25 } },
       },
-      maxWidth: {
-        site: "84rem",
-      },
-      /* z-index scale: nav 40, sheet 60, palette 70, intro 80, grain 90, storm 95 */
-      zIndex: {
-        nav: "40",
-        sheet: "60",
-        palette: "70",
-        intro: "80",
-        grain: "90",
-        storm: "95",
-      },
-      transitionTimingFunction: {
-        myth: "cubic-bezier(0.16, 1, 0.3, 1)",
+      animation: {
+        marquee: "marquee 40s linear infinite",
+        floaty: "floaty 6s ease-in-out infinite",
+        blink: "blink 1.6s ease-in-out infinite",
       },
     },
   },

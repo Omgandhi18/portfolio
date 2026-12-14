@@ -1,20 +1,16 @@
 /* TEAM */
-  Architect: Om Gandhi
+  Developer: Om Gandhi
   Site: omgandhi.dev
   Location: Ahmedabad, India
   Contact: omgandhi255@gmail.com
-  Github: @Omgandhi18
+  GitHub: @Omgandhi18
 
-/* COLOPHON */
-  Set in Marcellus & EB Garamond.
-  Light is Olympus, marble and bronze.
-  Dark is Othrys, basalt and gold.
-  Built with Vite, React, Tailwind, and framer-motion.
-  No trackers beyond a single humble GoatCounter.
+/* SITE */
+  Built with Vite, React, Tailwind CSS and Framer Motion.
+  Set in Instrument Serif, Inter and JetBrains Mono.
+  No trackers, no cookies.
 
-/* RITES */
-  Press cmd-K and speak a command.
-  Type the name of a realm, and its gates will open.
-  Wait long enough under Othrys, and Zeus may stir.
-
-  ΜΗΔΕΝ ΑΓΑΝ — nothing in excess.
+/* SECRETS */
+  Press cmd-K (or ctrl-K) for the quick menu.
+  Old-school gamers know the code.
+  Click the footer logo a few times. Or ten.

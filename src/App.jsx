@@ -1,41 +1,86 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { IconContext } from "@phosphor-icons/react";
-import { startLenis, stopLenis } from "./lib/lenis";
-import Nav from "./components/Nav";
-import Intro from "./components/Intro";
-import CommandPalette from "./components/CommandPalette";
-import Invocations from "./components/Invocations";
-import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
-import Works from "./components/sections/Works";
-import Voyage from "./components/sections/Voyage";
-import Contact from "./components/sections/Contact";
+import Nav from "./components/Nav.jsx";
+import Hero from "./components/Hero.jsx";
+import { About, Apps, Experience, Principles, SideQuests, Skills, Stats, Work } from "./components/Sections.jsx";
+import { CommandPalette, Confetti, Contact, Footer } from "./components/Closing.jsx";
+import { ToastProvider, useTheme, useToast } from "./lib/ui.jsx";
 
-export default function App() {
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+
+let greeted = false;
+function greetInspectors() {
+  if (greeted) return;
+  greeted = true;
+  console.log(
+    "%cHey, fellow inspector 👋",
+    "font: 600 16px Georgia, serif; color: #2F6B5B;"
+  );
+  console.log(
+    "%cIf you're reading the console, we'd probably get along.\nThe code is on GitHub (github.com/Omgandhi18), and my inbox is omgandhi255@gmail.com.\nNo errors down here. I checked. Twice.",
+    "font: 13px ui-monospace, monospace; color: #6B675F; line-height: 1.6;"
+  );
+}
+
+function Site() {
+  const { theme, toggle } = useTheme();
+  const toast = useToast();
+  const [palette, setPalette] = useState(false);
+  const [burst, setBurst] = useState(0);
+
+  const celebrate = useCallback(() => setBurst(Date.now()), []);
+
   useEffect(() => {
-    startLenis();
-    return stopLenis;
-  }, []);
+    greetInspectors();
+    let seq = [];
+    function onKey(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette((p) => !p);
+        return;
+      }
+      seq = [...seq, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-KONAMI.length);
+      if (seq.join() === KONAMI.join()) {
+        celebrate();
+        toast("Cheat code accepted. +30 lives, +1 job offer?");
+        seq = [];
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [celebrate, toast]);
 
   return (
+    <div className="grain">
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
+        Skip to content
+      </a>
+      <Nav theme={theme} onToggleTheme={toggle} onOpenPalette={() => setPalette(true)} />
+      <main>
+        <Hero />
+        <Stats />
+        <Work />
+        <Experience />
+        <Apps />
+        <About />
+        <SideQuests />
+        <Skills />
+        <Principles />
+        <Contact />
+      </main>
+      <Footer />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} onToggleTheme={toggle} onConfetti={celebrate} />
+      <Confetti burst={burst} />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
     <MotionConfig reducedMotion="user">
-      <IconContext.Provider value={{ weight: "regular", size: 18 }}>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Nav />
-        <main id="main">
-          <Hero />
-          <About />
-          <Works />
-          <Voyage />
-          <Contact />
-        </main>
-        <CommandPalette />
-        <Invocations />
-        <Intro />
-      </IconContext.Provider>
+      <ToastProvider>
+        <Site />
+      </ToastProvider>
     </MotionConfig>
   );
 }

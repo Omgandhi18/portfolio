@@ -1,6 +1,6 @@
 {
   "short_name": "Om Gandhi",
-  "name": "Om Gandhi — Senior Mobile Engineer",
+  "name": "Om Gandhi · Lead Mobile Engineer",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0C111B",
-  "background_color": "#0C111B"
+  "theme_color": "#F5F2EC",
+  "background_color": "#F5F2EC"
 }
